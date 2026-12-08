@@ -1,0 +1,41 @@
+Pedido,Data,Cliente,Produto,Categoria,Qtd,Preco,Status_Entrega,Perda_Quebra
+1001,03/11/2026,Maria Silva,Arroz Branco 5kg,Mercearia,16,"27,90",entregue,
+1002,2026-11-03,João Santos,Leite Integral UHT 1L,Perecível,20,5.99,ENTREGUE,
+1003,04/11/2026,Ana Souza,Café Torrado 500g,Mercearia,20,"19,90",Entregue ,
+1004,2026-11-05,Carlos Lima,Óleo de Soja 900ml,Mercearia,12,9.99,entregue,"2,50"
+1005,06/11/2026,Maria Silva,Feijão Carioca 1kg,Mercearia,20,8.49,ENTREGUE,
+1005,06/11/2026,Maria Silva,Feijão Carioca 1kg,Mercearia,20,8.49,ENTREGUE,
+1006,07/11/2026,Paula Rocha,Carne Bovina Patinho kg,Perecível,10,39.90,atrasado,
+1007,2026-11-08,João Santos,Detergente Líquido 500ml,Limpeza,20,"2,99",Entregue,
+1008,09/11/2026,Ana Souza,Açúcar Refinado 1kg,Mercearia,20,5.49,entregue,
+1009,10/11/2026,Carlos Lima,Sabão em Pó 1kg,Limpeza,16,12.90,RUPTURA,"15,00"
+1010,2026-11-11,Maria Silva,Pão de Forma 500g,Perecível,20,"6,99",entregue,
+1011,12/11/2026,Paula Rocha,Queijo Muçarela kg,Perecível,6,49.90,Entregue ,
+1012,13/11/2026,João Santos,Macarrão Espaguete 500g,Mercearia,20,4.99,entregue,
+1013,2026-11-14,Ana Souza,Ovos Brancos c/12,Perecível,20,"11,90",atrasado,"4,00"
+1014,15/11/2026,Carlos Lima,Água Sanitária 2L,Limpeza,20,6.49,ENTREGUE,
+1015,16/11/2026,Maria Silva,Molho de Tomate 340g,Mercearia,20,"3,99",entregue,
+1016,2026-11-17,Paula Rocha,Frango Inteiro kg,Perecível,12,14.90,entregue,
+1017,18/11/2026,João Santos,Papel Higiênico c/12,Limpeza,18,15.90,RUPTURA,"22,90"
+1018,19/11/2026,Ana Souza,Banana Prata kg,Hortifruti,20,"5,49",Entregue,
+1019,2026-11-20,Carlos Lima,Leite em Pó 400g,Perecível,14,22.90,entregue,
+1020,21/11/2026,Maria Silva,Arroz Branco 5kg,Mercearia,20,"27,90",entregue,
+1020,21/11/2026,Maria Silva,Arroz Branco 5kg,Mercearia,20,"27,90",entregue,
+1021,22/11/2026,Paula Rocha,Café Torrado 500g,Mercearia,20,19.90,atrasado,
+1022,2026-11-24,João Santos,Manteiga 200g,Perecível,16,"13,90",ENTREGUE,"3,50"
+1023,25/11/2026,Ana Souza,Farinha de Trigo 1kg,Mercearia,20,5.29,entregue,
+1024,26/11/2026,Carlos Lima,Presunto Fatiado 200g,Perecível,20,"9,90",entregue,
+1025,2026-11-27,Maria Silva,Requeijão Cremoso 200g,Perecível,18,8.90,ENTREGUE,
+1026,28/11/2026,Paula Rocha,Óleo de Soja 900ml,Mercearia,20,9.99,ruptura,"12,00"
+1027,01/12/2026,João Santos,Arroz Branco 5kg,Mercearia,20,27.90,entregue,
+1028,2026-12-02,Ana Souza,Leite Integral UHT 1L,Perecível,20,"5,99",Entregue ,
+1029,03/12/2026,Carlos Lima,Carne Bovina Patinho kg,Perecível,14,"39,90",entregue,
+1030,04/12/2026,Maria Silva,Café Torrado 500g,Mercearia,20,19.90,ENTREGUE,
+1031,2026-12-05,Paula Rocha,Detergente Líquido 500ml,Limpeza,20,2.99,atrasado,
+1032,05/12/2026,João Santos,Feijão Carioca 1kg,Mercearia,20,"8,49",entregue,"6,80"
+1033,06/12/2026,Ana Souza,Queijo Muçarela kg,Perecível,8,49.90,entregue,
+1034,2026-12-07,Carlos Lima,Sabão em Pó 1kg,Limpeza,20,"12,90",RUPTURA,"18,50"
+1035,07/12/2026,Maria Silva,Pão de Forma 500g,Perecível,20,6.99,entregue,
+1036,08/12/2026,Paula Rocha,Açúcar Refinado 1kg,Mercearia,20,"5,49",Entregue,
+1037,2026-12-08,João Santos,Ovos Brancos c/12,Perecível,20,11.90,entregue,
+1038,08/12/2026,Ana Souza,Molho de Tomate 340g,Mercearia,20,3.99,atrasado,"5,20"
