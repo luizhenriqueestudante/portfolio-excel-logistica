@@ -1,0 +1,19 @@
+TEXTO PARA LINKEDIN — SALVO, NÃO PUBLICADO
+Projeto 3 do portfólio. Publicar somente quando o Luiz decidir.
+------------------------------------------------------------
+
+Projeto 3 do meu portfólio: Dashboard Power BI — Abastecimento + Vendas 📊
+
+Depois de 14 anos no varejo supermercadista, estou em transição para Logística, com foco em Planejamento de Demanda e Abastecimento. Neste projeto juntei meus dois primeiros projetos de Excel num só dashboard de Power BI.
+
+O que o dashboard responde:
+• Abastecimento: giro de 3,19x/mês, cobertura de 9,39 dias, 12 itens abaixo do ponto de pedido e 2 vencidos — com curva ABC e saída FEFO (vence primeiro, sai primeiro)
+• Vendas: receita de R$ 9.569,48, ticket médio de R$ 251,83, OTIF de 77,5% e ruptura de 10,0%
+
+O que tem no projeto: dados em Excel prontos para importar, medidas DAX completas, layout das duas páginas e o passo a passo para montar o .pbix no Power BI Desktop.
+
+GitHub: https://github.com/luizhenriqueestudante/portfolio-excel-logistica
+
+Dados fictícios realistas, criados para portfólio.
+
+#Logistica #PlanejamentoDeDemanda #PowerBI #Excel #SupplyChain #Portifolio
