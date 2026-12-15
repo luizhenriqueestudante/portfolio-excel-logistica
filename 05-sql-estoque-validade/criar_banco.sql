@@ -1,5 +1,6 @@
 -- Projeto 5 — SQL para Controle de Estoque e Validade
--- Cria a tabela produtos e insere 24 produtos fictícios de supermercado.
+-- Cria as tabelas produtos e fornecedores e insere 24 produtos
+-- e 6 fornecedores fictícios de supermercado.
 -- Dados fictícios, criados para portfólio. Não são dados reais do Savegnago.
 
 DROP TABLE IF EXISTS produtos;
@@ -37,3 +38,20 @@ INSERT INTO produtos (nome, setor, quantidade, validade, custo) VALUES
     ('Detergente líquido 500ml', 'Limpeza', 66, '2027-07-07', 2.35),
     ('Sabão em pó 1kg', 'Limpeza', 38, '2027-06-20', 13.90),
     ('Água sanitária 1L', 'Limpeza', 52, '2027-08-25', 3.60);
+
+DROP TABLE IF EXISTS fornecedores;
+
+CREATE TABLE fornecedores (
+    setor              TEXT PRIMARY KEY, -- setor que o fornecedor atende (liga com produtos.setor)
+    fornecedor         TEXT,             -- nome fictício do fornecedor
+    prazo_entrega_dias INTEGER,          -- prazo de entrega em dias
+    dia_atendimento    TEXT              -- dia da semana em que o fornecedor atende
+);
+
+INSERT INTO fornecedores (setor, fornecedor, prazo_entrega_dias, dia_atendimento) VALUES
+    ('Mercearia', 'Distribuidora Central', 3, 'segunda'),
+    ('Laticínios', 'Laticínios Vale Verde', 2, 'terça'),
+    ('Bebidas', 'Bebidas Sul', 4, 'quarta'),
+    ('Congelados', 'FrioMax Alimentos', 5, 'quinta'),
+    ('Padaria', 'Panificadora Trigo Real', 1, 'segunda'),
+    ('Limpeza', 'LimpaBem Distribuidora', 3, 'sexta');

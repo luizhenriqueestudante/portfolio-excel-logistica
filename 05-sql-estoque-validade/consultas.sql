@@ -3,7 +3,8 @@
 -- Autor: Luiz Henrique Rodrigues
 -- Logística e Gerenciamento de Estoques
 --
--- Banco: SQLite, tabela produtos (nome, setor, quantidade, validade, custo)
+-- Banco: SQLite, tabelas produtos (nome, setor, quantidade, validade, custo)
+-- e fornecedores (setor, fornecedor, prazo_entrega_dias, dia_atendimento)
 -- Data de referência das consultas: 15/12/2026
 --
 -- ATENÇÃO: dados fictícios, criados para portfólio.
@@ -128,3 +129,68 @@ SELECT nome, setor, quantidade
 FROM produtos
 WHERE quantidade < 10
 ORDER BY quantidade, nome;
+
+-- ------------------------------------------------------------
+-- 11) Setores com mais de 3 produtos cadastrados
+-- Pergunta do negócio: quais setores têm cadastro maior?
+-- HAVING filtra depois de agrupar: o WHERE filtra produtos,
+-- o HAVING filtra os grupos (setores) pelo resultado da conta.
+-- ------------------------------------------------------------
+SELECT setor, COUNT(*) AS produtos_cadastrados
+FROM produtos
+GROUP BY setor
+HAVING COUNT(*) > 3
+ORDER BY setor;
+
+
+-- ------------------------------------------------------------
+-- 12) Setores com mais de R$ 1.000 em estoque
+-- Pergunta do negócio: onde está o dinheiro que merece
+-- atenção primeiro? Só os setores acima de R$ 1.000 parados.
+-- ------------------------------------------------------------
+SELECT setor, ROUND(SUM(quantidade * custo), 2) AS valor_em_estoque
+FROM produtos
+GROUP BY setor
+HAVING SUM(quantidade * custo) > 1000
+ORDER BY valor_em_estoque DESC;
+
+
+-- ------------------------------------------------------------
+-- 13) Setores com custo médio acima de R$ 10
+-- Pergunta do negócio: quais setores trabalham com item caro
+-- e merecem conferência mais rigorosa?
+-- ------------------------------------------------------------
+SELECT setor, ROUND(AVG(custo), 2) AS custo_medio
+FROM produtos
+GROUP BY setor
+HAVING AVG(custo) > 10
+ORDER BY custo_medio DESC;
+
+
+-- ------------------------------------------------------------
+-- 14) Ruptura com fornecedor: quem cobrar?
+-- Pergunta do negócio: o produto zerou — qual fornecedor
+-- preciso cobrar pelo próximo pedido?
+-- JOIN junta produtos e fornecedores pela coluna em comum:
+-- o setor. O ON é a regra de casamento entre as tabelas.
+-- ------------------------------------------------------------
+SELECT produtos.nome, produtos.setor, fornecedores.fornecedor
+FROM produtos
+JOIN fornecedores ON produtos.setor = fornecedores.setor
+WHERE produtos.quantidade = 0
+ORDER BY produtos.setor;
+
+
+-- ------------------------------------------------------------
+-- 15) FEFO com fornecedor e dia de atendimento
+-- Pergunta do negócio: o que vence até 21/12, quem entrega
+-- cada item e em que dia esse fornecedor atende?
+-- Gestão de validade com cobrança: lista de ação completa
+-- em uma consulta só.
+-- ------------------------------------------------------------
+SELECT produtos.nome, produtos.validade,
+       fornecedores.fornecedor, fornecedores.dia_atendimento
+FROM produtos
+JOIN fornecedores ON produtos.setor = fornecedores.setor
+WHERE produtos.validade <= '2026-12-21'
+ORDER BY produtos.validade;

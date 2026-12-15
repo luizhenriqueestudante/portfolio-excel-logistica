@@ -1,6 +1,6 @@
 # Resultados das consultas — Projeto 5: SQL para Controle de Estoque e Validade
 
-Saída real de cada consulta de `consultas.sql`, executada no banco de treino (`produtos.db`, 24 produtos fictícios) em 15/12/2026, data de referência do projeto.
+Saída real de cada consulta de `consultas.sql`, executada no banco de treino (`produtos.db`, 24 produtos e 6 fornecedores fictícios) em 15/12/2026, data de referência do projeto.
 
 > **Dados fictícios, criados para portfólio. Não são dados reais do Savegnago.**
 
@@ -201,3 +201,101 @@ ORDER BY quantidade, nome;
 | Óleo de soja 900ml | Mercearia | 0 |
 
 _3 linha(s)._
+
+## 11) Setores com mais de 3 produtos cadastrados
+
+```sql
+SELECT setor, COUNT(*) AS produtos_cadastrados
+FROM produtos
+GROUP BY setor
+HAVING COUNT(*) > 3
+ORDER BY setor;
+```
+
+| setor | produtos_cadastrados |
+| --- | --- |
+| Bebidas | 5 |
+| Laticínios | 5 |
+| Mercearia | 5 |
+
+_3 linha(s)._
+
+
+## 12) Setores com mais de R$ 1.000 em estoque
+
+```sql
+SELECT setor, ROUND(SUM(quantidade * custo), 2) AS valor_em_estoque
+FROM produtos
+GROUP BY setor
+HAVING SUM(quantidade * custo) > 1000
+ORDER BY valor_em_estoque DESC;
+```
+
+| setor | valor_em_estoque |
+| --- | --- |
+| Mercearia | 1.929,35 |
+| Bebidas | 1.510,00 |
+| Laticínios | 1.402,00 |
+| Congelados | 1.326,00 |
+
+_4 linha(s)._
+
+
+## 13) Setores com custo médio acima de R$ 10
+
+```sql
+SELECT setor, ROUND(AVG(custo), 2) AS custo_medio
+FROM produtos
+GROUP BY setor
+HAVING AVG(custo) > 10
+ORDER BY custo_medio DESC;
+```
+
+| setor | custo_medio |
+| --- | --- |
+| Congelados | 15,73 |
+| Padaria | 10,27 |
+
+_2 linha(s)._
+
+
+## 14) Ruptura com fornecedor: quem cobrar?
+
+```sql
+SELECT produtos.nome, produtos.setor, fornecedores.fornecedor
+FROM produtos
+JOIN fornecedores ON produtos.setor = fornecedores.setor
+WHERE produtos.quantidade = 0
+ORDER BY produtos.setor;
+```
+
+| nome | setor | fornecedor |
+| --- | --- | --- |
+| Requeijão cremoso 200g | Laticínios | Laticínios Vale Verde |
+| Óleo de soja 900ml | Mercearia | Distribuidora Central |
+| Pão francês kg | Padaria | Panificadora Trigo Real |
+
+_3 linha(s)._
+
+
+## 15) FEFO com fornecedor e dia de atendimento (validade até 21/12/2026)
+
+```sql
+SELECT produtos.nome, produtos.validade,
+       fornecedores.fornecedor, fornecedores.dia_atendimento
+FROM produtos
+JOIN fornecedores ON produtos.setor = fornecedores.setor
+WHERE produtos.validade <= '2026-12-21'
+ORDER BY produtos.validade;
+```
+
+| nome | validade | fornecedor | dia_atendimento |
+| --- | --- | --- | --- |
+| Pão francês kg | 2026-12-15 | Panificadora Trigo Real | segunda |
+| Bolo de cenoura 400g | 2026-12-16 | Panificadora Trigo Real | segunda |
+| Pão de forma 500g | 2026-12-17 | Panificadora Trigo Real | segunda |
+| Leite integral 1L | 2026-12-18 | Laticínios Vale Verde | terça |
+| Iogurte natural 170g | 2026-12-19 | Laticínios Vale Verde | terça |
+| Queijo mussarela 400g | 2026-12-21 | Laticínios Vale Verde | terça |
+
+_6 linha(s)._
