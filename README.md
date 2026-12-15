@@ -1,9 +1,9 @@
-# Portfólio Excel — Logística e Planejamento de Demanda
+# Portfólio — Logística e Gerenciamento de Estoques
 
-Projetos reais de Excel / LibreOffice Calc para Analista de Planejamento de Demanda e Abastecimento (S&OP), com dados fictícios realistas de supermercado.
+Projetos de Excel, Power BI e SQL para Logística e Gerenciamento de Estoques / Abastecimento, com dados fictícios realistas de supermercado: controle de validade (FEFO), ruptura, giro, cobertura e valor em estoque.
 
 **Autor:** Luiz Henrique Rodrigues — Ribeirão Preto (SP)
-**Perfil:** 14 anos de varejo supermercadista (Savegnago) em transição para Logística / Supply Chain.
+**Perfil:** Logística e Gerenciamento de Estoques | 14 anos em varejo supermercadista | Abastecimento, FEFO, Excel, Power BI e SQL
 
 ## Projetos
 
@@ -32,15 +32,42 @@ Painel de vendas e ruptura/entregas a partir de base CSV importada, com limpeza 
 
 Abas: `Como_usar` · `Vendas_Bruto_CSV` · `Base_Limpa` · `Painel` · `Segmentacao` · `Macro_VBA`
 
+### 3. Dashboard Power BI — Abastecimento e Vendas
+[`03-dashboard-power-bi-abastecimento-vendas/`](03-dashboard-power-bi-abastecimento-vendas/)
+
+Dashboard de Power BI juntando os Projetos 1 e 2 num só painel: **Abastecimento** (giro, cobertura, ruptura, ponto de pedido, estoque de segurança, curva ABC e validade) e **Vendas** (receita, ticket médio, OTIF e perda/quebra). Inclui base de dados pronta para importar, layout do dashboard em PDF e passo a passo de montagem no Power BI Desktop.
+
+- Valor em estoque (custo): R$ 13.597,20 · Valor potencial de venda: R$ 21.594,62
+- Giro médio: 3,19x/mês · Cobertura média: 9,39 dias
+- Receita total: R$ 9.569,48 · Ticket médio: R$ 251,83 · OTIF: 77,5%
+
+### 4. Power BI — Logística e Gerenciamento de Estoques
+[`04-power-bi-logistica-gerenciamento/`](04-power-bi-logistica-gerenciamento/)
+
+Evolução do dashboard do Projeto 3 num painel de gerenciamento: junta estoque, validade, vendas e fornecedores, com alertas FEFO e ação recomendada por item, curva ABC-XYZ, simulação de ponto de pedido (lead time e nível de serviço), forecast simples, meta vs. realizado nos KPIs e página de qualidade de dados.
+
+- Valor em estoque (custo): R$ 13.597,20 · Valor potencial de venda: R$ 21.594,62
+- Valor em risco por validade: R$ 791,90 · Giro médio: 3,19x/mês · Cobertura: 9,4 dias
+- Receita total: R$ 9.569,48 · Ticket médio: R$ 251,83 · OTIF: 77,5% (meta de referência: 95%)
+
+### 5. SQL para Controle de Estoque e Validade
+[`05-sql-estoque-validade/`](05-sql-estoque-validade/)
+
+O mesmo problema de estoque e validade dos projetos anteriores, resolvido direto no banco de dados: banco SQLite com 24 produtos fictícios e 10 consultas comentadas em português — FEFO, vencendo em 7 dias com valor em risco, ruptura total e por setor, valor em estoque por setor, custo médio por setor e estoque baixo.
+
+- Conceitos: `SELECT`, `WHERE`, `AND`, `ORDER BY`, `COUNT`, `SUM`, `AVG`, `GROUP BY`
+- Valor total em estoque: R$ 7.471,25
+- Vencendo em até 7 dias: 6 produtos · R$ 1.445,40 em risco (19,3% do estoque)
+- Ruptura: 3 produtos, 1 por setor
+
 ## Como usar
 
-1. Abra o arquivo `.xlsx` no Excel ou o `.ods` no LibreOffice Calc.
-2. Leia a aba `Como_usar` de cada projeto — ela explica as fórmulas, os parâmetros e o que mudar.
-3. No Projeto 2, importe `vendas_bruto.csv` para ver o fluxo de limpeza de dados.
-4. Altere apenas as células em azul (entradas). As células em preto são fórmulas.
+1. Projetos 1 e 2: abra o arquivo `.xlsx` no Excel ou o `.ods` no LibreOffice Calc e leia a aba `Como_usar`. Altere apenas as células em azul (entradas); as células em preto são fórmulas. No Projeto 2, importe `vendas_bruto.csv` para ver o fluxo de limpeza de dados.
+2. Projetos 3 e 4: siga o passo a passo do `README.md` de cada pasta para montar o dashboard no Power BI Desktop a partir da base de dados incluída.
+3. Projeto 5: rode `criar_banco.sql` e depois `consultas.sql` no SQLite ou no DB Browser for SQLite, como explica o `README.md` da pasta.
 
-> Os dados são fictícios e realistas, criados para portfólio. Não são dados reais do Savegnago.
+> Os dados são fictícios e realistas, criados para portfólio. Não são dados reais do Savegnago nem de nenhuma empresa.
 
 ## Ferramentas
 
-Excel · LibreOffice Calc · VBA · Tabelas Dinâmicas · Segmentação de Dados
+Excel · LibreOffice Calc · VBA · Tabelas Dinâmicas · Power BI · Power Query · DAX · SQL (SQLite)

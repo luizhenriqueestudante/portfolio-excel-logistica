@@ -1,0 +1,25 @@
+TEXTO PARA LINKEDIN — SALVO, NÃO PUBLICADO
+Projeto 4 do portfólio. Publicar somente quando o Luiz decidir.
+------------------------------------------------------------
+
+Projeto 4 do meu portfólio: Power BI — Logística e Gerenciamento de Estoques 📊
+
+Depois de concluir meus cursos de Excel e Power BI, evoluí meu dashboard juntando estoque, validade, vendas e fornecedores num painel de gerenciamento.
+
+O que ele mostra:
+• Valor em estoque de R$ 13.597,20 e potencial de venda de R$ 21.594,62
+• Valor em risco por validade de R$ 791,90, com alertas FEFO e ação recomendada por item
+• Giro de 3,19x/mês, cobertura de 9,4 dias e 12 itens precisando de pedido
+• Receita de R$ 9.569,48, ticket médio de R$ 251,83, OTIF de 77,5% (meta de referência: 95%) e ruptura de 10,0%
+• Painel com capa profissional, tema visual único e meta vs. realizado em todos os KPIs
+• Novidades: curva ABC-XYZ, simulação de ponto de pedido (lead time e nível de serviço), forecast simples e página de qualidade de dados
+
+Trabalho com abastecimento e estoque, e transformei essa vivência em análise: sei onde a mercadoria para, onde falta e onde vence.
+
+GitHub: https://github.com/luizhenriqueestudante/portfolio-excel-logistica
+
+Dados fictícios realistas, criados para portfólio.
+
+#Logistica #GerenciamentoDeEstoques #PowerBI #Excel #SupplyChain #FEFO #Portifolio
+
+[Imagem para anexar: 04-capa-linkedin-power-bi.png — não publicado]

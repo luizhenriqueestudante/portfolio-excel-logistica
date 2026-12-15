@@ -1,0 +1,101 @@
+-- ============================================================
+-- PROJETO 4 — Power BI Logística e Gerenciamento
+-- Medidas DAX comentadas | Luiz Henrique Rodrigues
+-- Dados fictícios realistas de portfólio (não são dados reais do Savegnago)
+-- Cole uma medida por vez: Modelagem > Nova medida
+-- ============================================================
+
+-- ---------- ESTOQUE / GERENCIAMENTO ----------
+Valor em Estoque = SUM ( Fato_Estoque[Valor_Estoque] )
+Valor Potencial de Venda = SUM ( Fato_Estoque[Valor_Venda_Potencial] )
+Margem Potencial = [Valor Potencial de Venda] - [Valor em Estoque]
+% Margem Potencial = DIVIDE ( [Margem Potencial], [Valor Potencial de Venda], 0 )
+Valor em Risco = SUM ( Fato_Estoque[Valor_em_Risco] )  -- vencido ou vence em até 7 dias
+% Valor em Risco = DIVIDE ( [Valor em Risco], [Valor em Estoque], 0 )
+Qtd em Estoque = SUM ( Fato_Estoque[Qtd_Estoque] )
+Venda Mensal Total = SUM ( Fato_Estoque[Venda_Mensal_Un] )
+Demanda Diaria = DIVIDE ( [Venda Mensal Total], 30, 0 )
+Giro Medio = DIVIDE ( [Venda Mensal Total], [Qtd em Estoque], 0 )          -- x/mês
+Cobertura Media Dias = DIVIDE ( [Qtd em Estoque], [Demanda Diaria], 0 )    -- dias
+Qtd a Pedir Total = SUM ( Fato_Estoque[Qtd_a_Pedir] )
+Custo do Pedido Sugerido =
+SUMX ( Fato_Estoque, Fato_Estoque[Qtd_a_Pedir] * Fato_Estoque[Custo_Unit] )
+
+-- ---------- VALIDADE / FEFO ----------
+Itens Vencidos = CALCULATE ( COUNTROWS ( Fato_Estoque ), Fato_Estoque[Dias_para_Vencer] < 0 )
+Itens Vencendo 7 Dias =
+CALCULATE ( COUNTROWS ( Fato_Estoque ),
+    Fato_Estoque[Dias_para_Vencer] >= 0, Fato_Estoque[Dias_para_Vencer] <= 7 )
+Itens Vencendo 30 Dias =
+CALCULATE ( COUNTROWS ( Fato_Estoque ),
+    Fato_Estoque[Dias_para_Vencer] >= 0, Fato_Estoque[Dias_para_Vencer] <= 30 )
+Menor Dias para Vencer = MIN ( Fato_Estoque[Dias_para_Vencer] )
+-- Cor condicional (use em Formatação condicional > Valor do campo):
+Cor Alerta FEFO =
+SWITCH ( TRUE (),
+    [Menor Dias para Vencer] < 0, "#C1121F",
+    [Menor Dias para Vencer] <= 3, "#E76F51",
+    [Menor Dias para Vencer] <= 7, "#F4A261",
+    "#2A9D8F" )
+
+-- ---------- RUPTURA / PONTO DE PEDIDO ----------
+Itens em Ruptura = CALCULATE ( COUNTROWS ( Fato_Estoque ), Fato_Estoque[Qtd_Estoque] = 0 )
+Itens Abaixo do Ponto de Pedido =
+CALCULATE ( COUNTROWS ( Fato_Estoque ),
+    Fato_Estoque[Status_Estoque] IN { "CRÍTICO", "ABAIXO DO PONTO DE PEDIDO" } )
+Itens Precisam Pedido = [Itens Abaixo do Ponto de Pedido] + [Itens em Ruptura]  -- 12 na base
+% Itens Precisam Pedido = DIVIDE ( [Itens Precisam Pedido], COUNTROWS ( Fato_Estoque ), 0 )
+
+-- Simulação What-If (crie parâmetros: Modelagem > Novo parâmetro)
+-- LeadTime (1–15, padrão 3) e NivelServicoZ (1,28 / 1,65 / 2,05)
+Estoque Seguranca Simulado =
+-- simplificação de portfólio: demanda diária x lead time x fator de segurança
+[Demanda Diaria] * [LeadTime Valor] * ( [NivelServicoZ Valor] / 1.65 )
+Ponto Pedido Simulado = [Demanda Diaria] * [LeadTime Valor] + [Estoque Seguranca Simulado]
+Qtd Pedir Simulada = MAX ( 0, [Ponto Pedido Simulado] - [Qtd em Estoque] )
+
+-- ---------- VENDAS / ENTREGA ----------
+Receita Total = SUM ( Fato_Vendas[Receita] )  -- 40 linhas, como no Projeto 2
+Receita sem Duplicata = CALCULATE ( [Receita Total], Fato_Vendas[Duplicata] = "" )
+Pedidos Unicos = DISTINCTCOUNT ( Fato_Vendas[Pedido] )
+Ticket Medio = DIVIDE ( [Receita Total], [Pedidos Unicos], 0 )
+Qtd Vendida = SUM ( Fato_Vendas[Qtd] )
+Preco Medio = DIVIDE ( [Receita Total], [Qtd Vendida], 0 )
+OTIF = DIVIDE ( CALCULATE ( COUNTROWS ( Fato_Vendas ), Fato_Vendas[Status_Entrega] = "ENTREGUE" ),
+                COUNTROWS ( Fato_Vendas ), 0 )
+% Atraso = DIVIDE ( CALCULATE ( COUNTROWS ( Fato_Vendas ), Fato_Vendas[Status_Entrega] = "ATRASADO" ),
+                    COUNTROWS ( Fato_Vendas ), 0 )
+% Ruptura Entrega = DIVIDE ( CALCULATE ( COUNTROWS ( Fato_Vendas ), Fato_Vendas[Status_Entrega] = "RUPTURA" ),
+                             COUNTROWS ( Fato_Vendas ), 0 )
+Perda Total = SUM ( Fato_Vendas[Perda_Quebra] )
+% Perda = DIVIDE ( [Perda Total], [Receita Total], 0 )
+
+-- ---------- TEMPO / FORECAST SIMPLES ----------
+Receita Mes Anterior =
+CALCULATE ( [Receita Total], DATEADD ( Dim_Calendario[Data], -1, MONTH ) )
+Receita MoM % = DIVIDE ( [Receita Total] - [Receita Mes Anterior], [Receita Mes Anterior], 0 )
+Receita Ano Anterior =
+CALCULATE ( [Receita Total], SAMEPERIODLASTYEAR ( Dim_Calendario[Data] ) )  -- exige ano anterior na base
+Receita YoY % = DIVIDE ( [Receita Total] - [Receita Ano Anterior], [Receita Ano Anterior], 0 )
+Receita Media Movel 7d =
+VAR DataMax = MAX ( Dim_Calendario[Data] )
+RETURN CALCULATE ( DIVIDE ( [Receita Total], 7, 0 ),
+    DATESINPERIOD ( Dim_Calendario[Data], DataMax, -7, DAY ) )
+Forecast Proximos 7 Dias = [Receita Media Movel 7d] * 7  -- projeção simples, rotular como estimativa
+Forecast Demanda 30 Dias = [Venda Mensal Total]  -- base: venda mensal do Projeto 1
+
+-- ---------- RANKING / ABC ----------
+Rank Produto Receita =
+RANKX ( ALL ( Dim_Produto[Produto] ), [Receita Total], , DESC, DENSE )
+Receita Top 5 Produtos =
+SUMX ( TOPN ( 5, VALUES ( Dim_Produto[Produto] ), [Receita Total], DESC ), [Receita Total] )
+% Receita Top 5 = DIVIDE ( [Receita Top 5 Produtos], [Receita Total], 0 )
+Itens Classe A = CALCULATE ( COUNTROWS ( Fato_Estoque ), Fato_Estoque[Curva_ABC] = "A" )
+Valor Potencial Classe A =
+CALCULATE ( [Valor Potencial de Venda], Fato_Estoque[Curva_ABC] = "A" )
+
+-- ---------- QUALIDADE DE DADOS ----------
+Linhas Vendas = COUNTROWS ( Fato_Vendas )
+Duplicatas Sinalizadas =
+CALCULATE ( COUNTROWS ( Fato_Vendas ), Fato_Vendas[Duplicata] <> "" )
+% Duplicatas = DIVIDE ( [Duplicatas Sinalizadas], [Linhas Vendas], 0 )
