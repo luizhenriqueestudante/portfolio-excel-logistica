@@ -1,6 +1,6 @@
 # Projeto 5 — SQL para Controle de Estoque e Validade
 
-Projeto de **Luiz Henrique Rodrigues** (Ribeirão Preto/SP) — 14 anos de varejo supermercadista, em transição para **Logística e Gerenciamento de Estoques**. É o quinto projeto do portfólio e o primeiro em SQL: depois de Excel (Projetos 1 e 2) e Power BI (Projetos 3 e 4), o mesmo problema de estoque e validade agora resolvido direto no banco de dados.
+Projeto de **Luiz Henrique Rodrigues** (Ribeirão Preto/SP), em transição para **Logística e Gerenciamento de Estoques**. Trabalho com abastecimento e estoque, então peguei o problema que vejo todo dia — validade de um lado, ruptura do outro. É o quinto projeto do portfólio e o primeiro em SQL: depois de Excel (Projetos 1 e 2) e Power BI (Projetos 3 e 4), o mesmo problema agora resolvido direto no banco de dados.
 
 > **Dados fictícios, criados para portfólio. Não são dados reais do Savegnago nem de nenhuma empresa.**
 
@@ -15,7 +15,7 @@ As duas perguntas — *"o que vence primeiro?"* e *"o que está faltando?"* — 
 
 ## O que o projeto faz
 
-Banco SQLite com 24 produtos fictícios de supermercado (Mercearia, Laticínios, Bebidas, Congelados, Padaria e Limpeza), 6 fornecedores fictícios (um por setor, com prazo de entrega e dia de atendimento) e 15 consultas comentadas em português, cada uma respondendo uma pergunta real da operação:
+Banco SQLite com 24 produtos fictícios de supermercado (Mercearia, Laticínios, Bebidas, Congelados, Padaria e Limpeza), 6 fornecedores fictícios (um por setor, com prazo de entrega e dia de atendimento), uma tabela de pedidos e 24 comandos comentados em português, cada um respondendo uma pergunta real da operação. As consultas 1 a 15 só leem os dados; os comandos 16 a 24 alteram o banco (cadastrar, corrigir, excluir, criar tabela e registrar pedido) e fecham com a rotina completa de abastecimento:
 
 | # | Consulta | Pergunta que responde |
 |---|---|---|
@@ -34,8 +34,17 @@ Banco SQLite com 24 produtos fictícios de supermercado (Mercearia, Laticínios,
 | 13 | Setores com custo médio acima de R$ 10 (`HAVING AVG`) | Quais setores trabalham com item caro? |
 | 14 | Ruptura com fornecedor (`JOIN`) | O produto zerou — qual fornecedor cobrar? |
 | 15 | FEFO com fornecedor e dia de atendimento (`JOIN`) | O que vence até 21/12, quem entrega e quando atende? |
+| 16 | Cadastrar produto (`INSERT`) | Chegou mercadoria — como entra no cadastro? |
+| 17 | Corrigir saldo do Óleo de soja (`UPDATE`) | Saiu da ruptura — como atualizo a quantidade? |
+| 18 | Corrigir saldo do Requeijão (`UPDATE`) | Outro item que chegou e saiu da ruptura |
+| 19 | Excluir item de linha (`DELETE`) | Saiu de linha — como tiro do cadastro sem apagar tudo? |
+| 20 | Criar tabela de pedidos (`CREATE TABLE`) | Onde registro os pedidos aos fornecedores? |
+| 21 | Projeto final 1/4 — FEFO até 31/12 | O que vence até o fim do mês, em ordem de urgência? |
+| 22 | Projeto final 2/4 — valor em risco de dezembro | Quanto dinheiro vence até 31/12? |
+| 23 | Projeto final 3/4 — registrar pedido (`INSERT`) | Como o pedido ao fornecedor fica registrado? |
+| 24 | Projeto final 4/4 — resumo por setor (`GROUP BY` + `DESC`) | Onde o dinheiro está parado, do maior para o menor? |
 
-Conceitos praticados: `SELECT`, `FROM`, `WHERE`, `AND`, `ORDER BY` (incl. `DESC`), `COUNT`, `SUM`, `AVG`, `GROUP BY`, `HAVING` (filtrar setores depois de agrupar), `JOIN` (juntar produtos e fornecedores pelo setor) e `ROUND` para apresentação dos valores.
+Conceitos praticados: `SELECT`, `FROM`, `WHERE`, `AND`, `ORDER BY` (incl. `DESC`), `COUNT`, `SUM`, `AVG`, `GROUP BY`, `HAVING` (filtrar setores depois de agrupar), `JOIN` (juntar produtos e fornecedores pelo setor), `INSERT` (cadastrar), `UPDATE` (corrigir, sempre com `WHERE`), `DELETE` (excluir, com o alerta de que sem `WHERE` apaga a tabela inteira), `CREATE TABLE` com os tipos `TEXT`, `INTEGER` e `REAL`, e `ROUND` para apresentação dos valores.
 
 ## Resultados principais
 
@@ -53,11 +62,13 @@ Executados no banco do projeto, com data de referência de **15/12/2026** (saíd
 
 Leitura de gestão: a ação imediata é validade (rebaixar/expor os 6 itens da semana, começando por Padaria) e reposição dos 3 zerados. O valor em risco de 19,3% do estoque mostra por que a lista FEFO precisa ser rotina diária, não conferência ocasional.
 
+Nas sessões 6 a 8 (16/12/2026), a rotina foi executada sobre a base: lote novo de Suco de laranja cadastrado (`INSERT`), Óleo de soja e Requeijão saíram da ruptura (`UPDATE` para 80 e 45 unidades), Pão francês excluído por sair de linha (`DELETE`) e a tabela `pedidos` criada (`CREATE TABLE`). No projeto final, a lista FEFO até 31/12 tem 7 itens somando **R$ 1.986,30 em risco**, o pedido de 120 unidades à Laticínios Vale Verde ficou registrado e o resumo por setor mostra Mercearia na frente, com R$ 2.481,35. Depois das correções: **24 produtos, 1.329 unidades, R$ 8.741,75 em estoque e nenhuma ruptura**.
+
 ## Arquivos
 
-- `criar_banco.sql` — cria as tabelas `produtos` e `fornecedores` e insere os 24 produtos e 6 fornecedores fictícios.
-- `consultas.sql` — as 15 consultas comentadas em português.
-- `resultados.md` — saída real de cada consulta, executada em 15/12/2026.
+- `criar_banco.sql` — cria as tabelas `produtos`, `fornecedores` e `pedidos` (esta vazia) e insere os 24 produtos e 6 fornecedores fictícios.
+- `consultas.sql` — os 24 comandos comentados em português (consultas, alterações e a rotina do projeto final).
+- `resultados.md` — saída real de cada comando, executada em 15 e 16/12/2026 sobre a base recriada por `criar_banco.sql`.
 - `texto-post-linkedin.md` — rascunho de post de divulgação, aguardando aprovação do autor.
 
 ## Como rodar
@@ -69,17 +80,18 @@ sqlite3 estoque.db < criar_banco.sql
 sqlite3 estoque.db < consultas.sql
 ```
 
-Ou abra um banco novo no [DB Browser for SQLite](https://sqlitebrowser.org/) (gratuito), execute `criar_banco.sql` na aba *Execute SQL* e depois rode as consultas de `consultas.sql` uma a uma.
+Ou abra um banco novo no [DB Browser for SQLite](https://sqlitebrowser.org/) (gratuito), execute `criar_banco.sql` na aba *Execute SQL* e depois rode os comandos de `consultas.sql` um a um, **na ordem** — a partir do comando 16 eles alteram os dados, e os resultados seguintes dependem dessas alterações.
 
 Para adaptar a outra data, troque o intervalo da consulta 2 (`validade >= ... AND validade <= ...`) — é a janela de vencimento que você quer enxergar.
 
 ## Próximos passos
 
-- `INSERT`/`UPDATE`/`DELETE` para simular entrada de mercadoria, baixa por validade e correção de cadastro.
-- `CREATE TABLE` para montar a própria estrutura de estoque do zero.
+- Subconsultas e CTEs (`WITH`) para perguntas em duas etapas, como "setores acima da média de valor em estoque".
+- Ligar o banco ao Power BI, reaproveitando as consultas como fonte do dashboard.
+- Automatizar a rotina FEFO diária com Python, gerando a lista de ação do dia.
 
 **Ferramentas:** SQL (SQLite) · DB Browser for SQLite
 
 ---
 
-*Luiz Henrique Rodrigues — Logística e Gerenciamento de Estoques | 14 anos em varejo supermercadista | Abastecimento, FEFO, Excel, Power BI e SQL*
+*Luiz Henrique Rodrigues — Logística e Gerenciamento de Estoques | Abastecimento, FEFO, Excel, Power BI e SQL*

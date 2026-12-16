@@ -1,6 +1,8 @@
 -- Projeto 5 — SQL para Controle de Estoque e Validade
--- Cria as tabelas produtos e fornecedores e insere 24 produtos
--- e 6 fornecedores fictícios de supermercado.
+-- Cria as tabelas produtos, fornecedores e pedidos e insere
+-- 24 produtos e 6 fornecedores fictícios de supermercado.
+-- A tabela pedidos nasce vazia: ela é preenchida na rotina
+-- do projeto final (consultas.sql, comando 23).
 -- Dados fictícios, criados para portfólio. Não são dados reais do Savegnago.
 
 DROP TABLE IF EXISTS produtos;
@@ -55,3 +57,12 @@ INSERT INTO fornecedores (setor, fornecedor, prazo_entrega_dias, dia_atendimento
     ('Congelados', 'FrioMax Alimentos', 5, 'quinta'),
     ('Padaria', 'Panificadora Trigo Real', 1, 'segunda'),
     ('Limpeza', 'LimpaBem Distribuidora', 3, 'sexta');
+
+DROP TABLE IF EXISTS pedidos;
+
+CREATE TABLE pedidos (
+    fornecedor  TEXT,    -- nome fictício do fornecedor
+    setor       TEXT,    -- setor atendido pelo pedido
+    quantidade  INTEGER, -- unidades pedidas
+    data_pedido TEXT     -- data do pedido no formato AAAA-MM-DD
+);

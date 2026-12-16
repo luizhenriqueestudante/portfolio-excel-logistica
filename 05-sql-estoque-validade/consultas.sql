@@ -3,16 +3,22 @@
 -- Autor: Luiz Henrique Rodrigues
 -- Logística e Gerenciamento de Estoques
 --
--- Banco: SQLite, tabelas produtos (nome, setor, quantidade, validade, custo)
--- e fornecedores (setor, fornecedor, prazo_entrega_dias, dia_atendimento)
+-- Banco: SQLite, tabelas produtos (nome, setor, quantidade, validade, custo),
+-- fornecedores (setor, fornecedor, prazo_entrega_dias, dia_atendimento)
+-- e pedidos (fornecedor, setor, quantidade, data_pedido)
 -- Data de referência das consultas: 15/12/2026
 --
 -- ATENÇÃO: dados fictícios, criados para portfólio.
 -- Não são dados reais do Savegnago nem de nenhuma empresa.
 --
--- Como ler: cada consulta responde uma pergunta do dia a dia
+-- Como ler: cada comando responde uma pergunta do dia a dia
 -- de quem gerencia estoque em supermercado — o que vence
 -- primeiro, o que está em ruptura e onde o dinheiro está parado.
+-- As consultas 1 a 15 só leem os dados. A partir da 16, os
+-- comandos alteram o banco (cadastrar, corrigir, excluir,
+-- criar tabela e registrar pedido): rode na ordem, sobre uma
+-- cópia criada por criar_banco.sql, para reproduzir os
+-- resultados de resultados.md.
 -- ============================================================
 
 
@@ -194,3 +200,129 @@ FROM produtos
 JOIN fornecedores ON produtos.setor = fornecedores.setor
 WHERE produtos.validade <= '2026-12-21'
 ORDER BY produtos.validade;
+
+
+-- ============================================================
+-- SESSÃO 6 — INSERT, UPDATE e DELETE: mexer nos dados
+-- Até aqui só consultamos. Agora o banco muda: entra produto
+-- novo, corrige-se quantidade e exclui-se item de linha.
+-- ============================================================
+
+-- ------------------------------------------------------------
+-- 16) INSERT: cadastrar um produto novo (novo lote)
+-- Pergunta do negócio: chegou mercadoria — como entra no
+-- cadastro? INSERT INTO tabela (colunas) VALUES (valores na
+-- mesma ordem). Texto e data com aspas simples, número sem
+-- aspas. Repare: já existe um Suco de laranja 1L vencendo em
+-- 24/12; este é um segundo lote, com validade mais longa —
+-- na prateleira, o lote que vence antes sai primeiro (FEFO).
+-- ------------------------------------------------------------
+INSERT INTO produtos (nome, setor, quantidade, validade, custo)
+VALUES ('Suco de laranja 1L', 'Bebidas', 60, '2027-01-15', 6.50);
+
+
+-- ------------------------------------------------------------
+-- 17) UPDATE: corrigir a quantidade (saiu da ruptura)
+-- Pergunta do negócio: o Óleo de soja estava zerado e a
+-- mercadoria chegou — como atualizo o saldo?
+-- UPDATE tabela, SET coluna = valor novo, WHERE qual produto.
+-- ATENÇÃO: sem o WHERE, o UPDATE muda TODOS os produtos.
+-- ------------------------------------------------------------
+UPDATE produtos
+SET quantidade = 80
+WHERE nome = 'Óleo de soja 900ml';
+
+
+-- ------------------------------------------------------------
+-- 18) UPDATE: outro item que chegou
+-- O Requeijão cremoso também saiu da ruptura, com 45 unidades.
+-- ------------------------------------------------------------
+UPDATE produtos
+SET quantidade = 45
+WHERE nome = 'Requeijão cremoso 200g';
+
+
+-- ------------------------------------------------------------
+-- 19) DELETE: excluir um item que saiu de linha
+-- Pergunta do negócio: o Pão francês kg não será mais vendido
+-- — como tiro do cadastro?
+-- DELETE FROM tabela WHERE qual item.
+-- ATENÇÃO: sem o WHERE, o DELETE apaga a tabela inteira.
+-- É o comando mais perigoso do SQL: confira o filtro antes.
+-- ------------------------------------------------------------
+DELETE FROM produtos
+WHERE nome = 'Pão francês kg';
+
+
+-- ============================================================
+-- SESSÃO 7 — CREATE TABLE: criar a própria tabela
+-- ============================================================
+
+-- ------------------------------------------------------------
+-- 20) CREATE TABLE: tabela de pedidos
+-- Pergunta do negócio: onde registro os pedidos feitos aos
+-- fornecedores? Criando uma tabela nova, coluna a coluna.
+-- Cada coluna tem nome e tipo:
+--   TEXT    = texto (nome, setor, data)
+--   INTEGER = número inteiro (quantidade)
+--   REAL    = número com centavos (custo, preço)
+-- O IF NOT EXISTS evita erro se a tabela já existir — ela já
+-- vem criada (vazia) pelo criar_banco.sql.
+-- ------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS pedidos (
+    fornecedor  TEXT,
+    setor       TEXT,
+    quantidade  INTEGER,
+    data_pedido TEXT
+);
+
+
+-- ============================================================
+-- SESSÃO 8 — PROJETO FINAL: rotina completa de abastecimento
+-- Os 4 passos do dia de quem gerencia estoque, usando tudo
+-- que foi praticado: FEFO, valor em risco, pedido e resumo.
+-- ============================================================
+
+-- ------------------------------------------------------------
+-- 21) Passo 1 — FEFO até o fim do mês
+-- O que vence até 31/12/2026, do mais urgente para o menos
+-- urgente. ORDER BY validade é o que faz o FEFO: quem vence
+-- primeiro aparece primeiro.
+-- ------------------------------------------------------------
+SELECT nome, setor, validade, quantidade
+FROM produtos
+WHERE validade <= '2026-12-31'
+ORDER BY validade;
+
+
+-- ------------------------------------------------------------
+-- 22) Passo 2 — Valor em risco até o fim do mês
+-- Quanto dinheiro está em jogo nos vencimentos de dezembro?
+-- SUM(quantidade x custo) soma o valor de todos eles de uma vez.
+-- ------------------------------------------------------------
+SELECT ROUND(SUM(quantidade * custo), 2) AS valor_em_risco_dezembro
+FROM produtos
+WHERE validade <= '2026-12-31';
+
+
+-- ------------------------------------------------------------
+-- 23) Passo 3 — Registrar o pedido ao fornecedor
+-- Com a lista FEFO e o valor em risco na mão, o pedido entra
+-- na tabela criada na sessão 7: quem entrega, para qual
+-- setor, quanto e quando foi pedido.
+-- ------------------------------------------------------------
+INSERT INTO pedidos (fornecedor, setor, quantidade, data_pedido)
+VALUES ('Laticínios Vale Verde', 'Laticínios', 120, '2026-12-16');
+
+
+-- ------------------------------------------------------------
+-- 24) Passo 4 — Resumo do dia: valor em estoque por setor
+-- Onde o dinheiro está parado, do maior para o menor?
+-- GROUP BY setor agrupa; ORDER BY ... DESC ordena do maior
+-- valor para o menor. É o fechamento da rotina: depois de
+-- agir no FEFO e no pedido, o painel mostra o estoque atual.
+-- ------------------------------------------------------------
+SELECT setor, ROUND(SUM(quantidade * custo), 2) AS valor_em_estoque
+FROM produtos
+GROUP BY setor
+ORDER BY valor_em_estoque DESC;
