@@ -53,12 +53,13 @@ Evolução do dashboard do Projeto 3 num painel de gerenciamento: junta estoque,
 ### 5. SQL para Controle de Estoque e Validade
 [`05-sql-estoque-validade/`](05-sql-estoque-validade/)
 
-O mesmo problema de estoque e validade dos projetos anteriores, resolvido direto no banco de dados: banco SQLite com 24 produtos fictícios e 10 consultas comentadas em português — FEFO, vencendo em 7 dias com valor em risco, ruptura total e por setor, valor em estoque por setor, custo médio por setor e estoque baixo.
+O mesmo problema de estoque e validade dos projetos anteriores, resolvido direto no banco de dados: banco SQLite com 24 produtos fictícios, 6 fornecedores e 24 comandos comentados em português — FEFO, vencendo em 7 dias com valor em risco, ruptura total e por setor, valor em estoque por setor, custo médio, estoque baixo, HAVING, JOIN com fornecedores e a rotina completa de abastecimento (INSERT, UPDATE, DELETE e CREATE TABLE).
 
-- Conceitos: `SELECT`, `WHERE`, `AND`, `ORDER BY`, `COUNT`, `SUM`, `AVG`, `GROUP BY`
+- Conceitos: `SELECT`, `WHERE`, `AND`, `ORDER BY`, `COUNT`, `SUM`, `AVG`, `GROUP BY`, `HAVING`, `JOIN`, `INSERT`, `UPDATE`, `DELETE`, `CREATE TABLE`
 - Valor total em estoque: R$ 7.471,25
 - Vencendo em até 7 dias: 6 produtos · R$ 1.445,40 em risco (19,3% do estoque)
 - Ruptura: 3 produtos, 1 por setor
+- Depois da rotina final: nenhuma ruptura e R$ 8.741,75 em estoque
 
 ## Como usar
 
