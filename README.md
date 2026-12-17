@@ -1,9 +1,9 @@
 # Portfólio — Logística e Gerenciamento de Estoques
 
-Projetos de Excel, Power BI e SQL para Logística e Gerenciamento de Estoques / Abastecimento, com dados fictícios realistas de supermercado: controle de validade (FEFO), ruptura, giro, cobertura e valor em estoque.
+Projetos de Excel, Power BI, SQL e Python para Logística e Gerenciamento de Estoques / Abastecimento, com dados fictícios realistas de supermercado: controle de validade (FEFO), ruptura, giro, cobertura e valor em estoque.
 
 **Autor:** Luiz Henrique Rodrigues — Ribeirão Preto (SP)
-**Perfil:** Logística e Gerenciamento de Estoques | 14 anos em varejo supermercadista | Abastecimento, FEFO, Excel, Power BI e SQL
+**Perfil:** Logística e Gerenciamento de Estoques | 14 anos em varejo supermercadista | Abastecimento, FEFO, Excel, Power BI, SQL e Python
 
 ## Projetos
 
@@ -61,14 +61,20 @@ O mesmo problema de estoque e validade dos projetos anteriores, resolvido direto
 - Ruptura: 3 produtos, 1 por setor
 - Depois da rotina final: nenhuma ruptura e R$ 8.741,75 em estoque
 
+### 6. Python Aplicado a Estoque e Validade
+[`06-python-estoque-validade/`](06-python-estoque-validade/)
+
+Automação da rotina de estoque com Python, publicada por sessões. Sessão 1 concluída: variáveis, `print` e multiplicação para calcular valor em estoque — 96 unidades × R$ 4,20 = R$ 403,20. Próximas sessões: `if`/`else`, listas, `for`, dicionários, funções, leitura de CSV e relatório automático FEFO/ruptura.
+
 ## Como usar
 
 1. Projetos 1 e 2: abra o arquivo `.xlsx` no Excel ou o `.ods` no LibreOffice Calc e leia a aba `Como_usar`. Altere apenas as células em azul (entradas); as células em preto são fórmulas. No Projeto 2, importe `vendas_bruto.csv` para ver o fluxo de limpeza de dados.
 2. Projetos 3 e 4: siga o passo a passo do `README.md` de cada pasta para montar o dashboard no Power BI Desktop a partir da base de dados incluída.
 3. Projeto 5: rode `criar_banco.sql` e depois `consultas.sql` no SQLite ou no DB Browser for SQLite, como explica o `README.md` da pasta.
+4. Projeto 6: rode `python3 sessao1_variaveis_estoque.py` dentro da pasta do projeto.
 
 > Os dados são fictícios e realistas, criados para portfólio. Não são dados reais do Savegnago nem de nenhuma empresa.
 
 ## Ferramentas
 
-Excel · LibreOffice Calc · VBA · Tabelas Dinâmicas · Power BI · Power Query · DAX · SQL (SQLite)
+Excel · LibreOffice Calc · VBA · Tabelas Dinâmicas · Power BI · Power Query · DAX · SQL (SQLite) · Python
