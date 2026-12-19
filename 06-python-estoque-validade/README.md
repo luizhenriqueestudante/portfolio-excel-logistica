@@ -21,21 +21,34 @@ Exemplo executado:
 
 Arquivo: [`sessao1_variaveis_estoque.py`](sessao1_variaveis_estoque.py)
 
+### Sessão 2 — `if` / `else` e indentação
+
+Alertas simples de validade perto do vencimento e ruptura quando a quantidade é zero.
+
+Arquivo: [`sessao2_if_else_estoque.py`](sessao2_if_else_estoque.py)
+
+### Sessão 3 — Listas, `for`, `sum` e `count`
+
+Lista de produtos com índice começando em 0, inclusão com `append`, contagem com `len`, repetição com `for`, soma das quantidades com `sum` e contagem de rupturas com `count(0)`.
+
+Resultado do exercício: 5 produtos, 23 unidades e 2 itens em ruptura.
+
+Arquivo: [`sessao3_listas_estoque.py`](sessao3_listas_estoque.py)
+
 ## Como rodar
 
 ```bash
 python3 sessao1_variaveis_estoque.py
+python3 sessao2_if_else_estoque.py
+python3 sessao3_listas_estoque.py
 ```
 
 ## Próximas sessões planejadas
 
-1. `if` / `else` — alerta de ruptura e validade
-2. Listas de produtos
-3. Laço `for` — percorrer o estoque
-4. Dicionários — cadastro de produto
-5. Funções — reaproveitar cálculos
-6. Ler planilha/CSV de estoque
-7. Projeto final — relatório automático FEFO e ruptura
+1. Dicionários — cadastro de produto
+2. Funções — reaproveitar cálculos
+3. Ler planilha/CSV de estoque
+4. Projeto final — relatório automático FEFO e ruptura
 
 **Ferramentas:** Python 3
 
