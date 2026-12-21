@@ -35,20 +35,26 @@ Resultado do exercício: 5 produtos, 23 unidades e 2 itens em ruptura.
 
 Arquivo: [`sessao3_listas_estoque.py`](sessao3_listas_estoque.py)
 
+### Sessão 4 — Dicionários
+
+Cadastro de produto em dicionário com nome e estoque: Arroz com estoque 5, mostrando o nome com `print`, e Feijão com estoque 0, com `if estoque == 0` mostrando "Ruptura".
+
+Arquivo: [`sessao4_dicionarios_estoque.py`](sessao4_dicionarios_estoque.py)
+
 ## Como rodar
 
 ```bash
 python3 sessao1_variaveis_estoque.py
 python3 sessao2_if_else_estoque.py
 python3 sessao3_listas_estoque.py
+python3 sessao4_dicionarios_estoque.py
 ```
 
 ## Próximas sessões planejadas
 
-1. Dicionários — cadastro de produto
-2. Funções — reaproveitar cálculos
-3. Ler planilha/CSV de estoque
-4. Projeto final — relatório automático FEFO e ruptura
+1. Funções — reaproveitar cálculos
+2. Ler planilha/CSV de estoque
+3. Projeto final — relatório automático FEFO e ruptura
 
 **Ferramentas:** Python 3
 
