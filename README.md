@@ -64,14 +64,14 @@ O mesmo problema de estoque e validade dos projetos anteriores, resolvido direto
 ### 6. Python Aplicado a Estoque e Validade
 [`06-python-estoque-validade/`](06-python-estoque-validade/)
 
-Automação da rotina de estoque com Python, publicada por sessões. Sessões 1 a 3 concluídas: variáveis e valor em estoque (96 × R$ 4,20 = R$ 403,20), `if`/`else` para validade e ruptura, e listas com `for`, `sum` e `count` (5 produtos, 23 unidades e 2 rupturas). Próximas sessões: dicionários, funções, leitura de CSV e relatório automático FEFO/ruptura.
+Automação da rotina de estoque com Python, publicada por sessões. Sessões 1 a 4 concluídas: variáveis e valor em estoque (96 × R$ 4,20 = R$ 403,20), `if`/`else` para validade e ruptura, listas com `for`, `sum` e `count` (5 produtos, 23 unidades e 2 rupturas) e dicionários de produto com nome e estoque (Arroz com estoque 5 e Feijão com estoque 0 em ruptura). Próximas sessões: funções, leitura de CSV e relatório automático FEFO/ruptura.
 
 ## Como usar
 
 1. Projetos 1 e 2: abra o arquivo `.xlsx` no Excel ou o `.ods` no LibreOffice Calc e leia a aba `Como_usar`. Altere apenas as células em azul (entradas); as células em preto são fórmulas. No Projeto 2, importe `vendas_bruto.csv` para ver o fluxo de limpeza de dados.
 2. Projetos 3 e 4: siga o passo a passo do `README.md` de cada pasta para montar o dashboard no Power BI Desktop a partir da base de dados incluída.
 3. Projeto 5: rode `criar_banco.sql` e depois `consultas.sql` no SQLite ou no DB Browser for SQLite, como explica o `README.md` da pasta.
-4. Projeto 6: rode os arquivos `sessao1_variaveis_estoque.py`, `sessao2_if_else_estoque.py` e `sessao3_listas_estoque.py` dentro da pasta do projeto.
+4. Projeto 6: rode os arquivos `sessao1_variaveis_estoque.py`, `sessao2_if_else_estoque.py`, `sessao3_listas_estoque.py` e `sessao4_dicionarios_estoque.py` dentro da pasta do projeto.
 
 > Os dados são fictícios e realistas, criados para portfólio. Não são dados reais do Savegnago nem de nenhuma empresa.
 
